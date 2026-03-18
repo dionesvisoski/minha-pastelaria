@@ -1,0 +1,845 @@
+/* ========== IMPORTAÇÃO DE FONTE ==========
+Importa fontes externas do Google Fonts:
+- Pacifico: fonte estilizada para títulos
+- Poppins: fonte moderna para o corpo do texto
+*/
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap');
+
+/* ========== RESET GLOBAL ==========
+Aplicado a TODOS os elementos do site
+*/
+* {
+    box-sizing: border-box; /* Inclui padding e border no cálculo do tamanho total */
+}
+
+/* ========== ESTILO DO CORPO (BODY) ==========
+Estilos base para todo o conteúdo da página
+*/
+body {
+    font-family: 'Poppins', sans-serif; /* Usa fonte Poppins como padrão */
+    margin: 0; /* Remove margens padrão */
+    padding: 0; /* Remove padding padrão */
+    background-color: #FFFFFF; /* Fundo branco */
+    color: #333; /* Texto cinza escuro */
+    font-size: 16px; /* Tamanho base da fonte */
+    line-height: 1.6; /* Espaço entre linhas para melhor leitura */
+    scroll-behavior: smooth; /* Rolagem suave ao clicar em âncoras */
+}
+
+/* ========== ESTILO DO HEADER (CABEÇALHO) ==========
+Barra de navegação principal no topo
+*/
+header {
+    background: linear-gradient(135deg, #00008B, #0000CD); /* Gradiente azul escuro */
+    padding: 30px 20px; /* Espaço interno */
+    text-align: center; /* Alinha conteúdo ao centro */
+    color: white; /* Texto branco */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra para profundidade */
+}
+
+/* ========== TÍTULO DO HEADER ==========
+"Oh Diones" - nome da pastelaria
+*/
+header h1 {
+    font-family: 'Pacifico', cursive; /* Fonte decorativa cursiva */
+    margin: 0; /* Remove margem padrão */
+    font-size: 3.5em; /* Tamanho grande */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Sombra no texto */
+}
+
+/* ========== NAVEGAÇÃO ==========
+Menu com links para seções da página
+*/
+nav ul {
+    list-style: none; /* Remove bullets da lista */
+    padding: 0; /* Remove padding */
+    margin: 20px 0 0 0; /* Margem superior */
+    display: flex; /* Layout horizontal */
+    justify-content: center; /* Centraliza itens */
+    flex-wrap: wrap; /* Quebra linha em telas pequenas */
+}
+
+nav ul li {
+    margin: 0 15px; /* Espaço entre itens */
+}
+
+/* ========== LINKS DA NAVEGAÇÃO ==========
+Estilo dos links (Sobre, Pedido, Contato)
+*/
+nav a {
+    text-decoration: none; /* Remove sublinhado */
+    color: white; /* Texto branco */
+    font-weight: 600; /* Texto griff */
+    font-size: 1.1em; /* Tamanho aumentado */
+    padding: 10px 15px; /* Espaço interno */
+    border-radius: 25px; /* Cantos arredondados */
+    transition: all 0.3s ease; /* Transição suave para efeitos */
+    position: relative; /* Necessário para pseudo-elemento */
+    overflow: hidden; /* Esconde overflow do pseudo-elemento */
+}
+
+/* ========== EFEITO DE SUBLINHA ANIMADA NO LINK ==========
+Cria linha branca que aparece ao passar mouse
+*/
+nav a::before {
+    content: ''; /* Cria pseudo-elemento */
+    position: absolute; /* Posição absoluta dentro do link */
+    bottom: 0; /* Na parte inferior */
+    left: 50%; /* Começa do centro */
+    width: 0; /* Largura inicial 0 */
+    height: 2px; /* Espessura da linha */
+    background-color: white; /* Cor branca */
+    transition: all 0.3s ease; /* Transição suave */
+    transform: translateX(-50%); /* Centraliza horizontalmente */
+}
+
+/* ========== EFEITO AO PASSAR MOUSE NO LINK ==========
+Fundo semitransparente + sombra + animação da linha
+*/
+nav a:hover {
+    background-color: rgba(255,255,255,0.2); /* Fundo branco com transparência */
+    transform: translateY(-2px); /* Sobe 2px */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* Sombra aumentada */
+}
+
+nav a:hover::before {
+    width: 100%; /* Linha fica 100% da largura */
+}
+
+/* ========== EFEITO AO CLICAR NO LINK ==========
+Volta à posição normal
+*/
+nav a:active {
+    transform: translateY(0); /* Volta à posição original */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Sombra reduzida */
+}
+
+/* ========== ESTILO DAS SEÇÕES ==========
+Cada seção (Sobre, Galeria, Pedido, Contato)
+*/
+section {
+    padding: 60px 20px; /* Espaço interno */
+    margin: 20px 0; /* Espaço externo */
+    max-width: 1200px; /* Largura máxima */
+    margin-left: auto; /* Centraliza */
+    margin-right: auto; /* Centraliza */
+}
+
+/* ========== ESTILO DA SEÇÃO "SOBRE NÓS" ==========
+Informações sobre a pastelaria
+*/
+#sobre {
+    background: linear-gradient(135deg, #ADD8E6, #87CEEB); /* Gradiente azul claro */
+    color: #333; /* Texto cinza */
+    border-radius: 15px; /* Cantos muito arredondados */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1); /* Sombra pronounced */
+}
+
+/* ========== TÍTULOS H2 DAS SEÇÕES ==========
+Títulos das diferentes seções (Sobre, Galeria, Pedido, Contato)
+*/
+#sobre h2, #galeria h2, #pedido h2, #contato h2 {
+    font-size: 2.5em; /* Tamanho grande */
+    margin-bottom: 30px; /* Espaço abaixo */
+    text-align: center; /* Centralizado */
+    color: #00008B; /* Azul escuro */
+}
+
+/* ========== LISTA NA SEÇÃO "SOBRE" ==========
+Características/diferenciais da pastelaria
+*/
+#sobre ul {
+    display: grid; /* Layout em grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colunas responsivas */
+    gap: 20px; /* Espaço entre itens */
+    list-style: none; /* Remove bullets */
+    padding: 0; /* Remove padding padrão */
+}
+
+#sobre li {
+    background-color: rgba(255,255,255,0.8); /* Fundo branco semi-transparente */
+    padding: 15px; /* Espaço interno */
+    border-radius: 10px; /* Cantos arredondados */
+    text-align: center; /* Texto centralizado */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra leve */
+}
+
+/* ========== ESTILO DA SEÇÃO "GALERIA" ==========
+Exibição das fotos da pastelaria
+*/
+#galeria {
+    background: linear-gradient(135deg, #ADD8E6, #87CEEB); /* Gradiente azul claro */
+    border-radius: 15px; /* Cantos arredondados */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1); /* Sombra */
+}
+
+/* ========== CONTAINER DA GALERIA ==========
+Grid com imagens responsivas
+*/
+.galeria {
+    display: grid; /* Layout em grid */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Colunas responsivas de 300px */
+    gap: 20px; /* Espaço entre imagens */
+}
+
+/* ========== FIGURA (IMAGEM + LEGENDA) ==========
+Cada imagem com sua legenda na galeria
+*/
+.galeria figure {
+    margin: 0; /* Remove margem padrão */
+    border-radius: 15px; /* Cantos arredondados */
+    overflow: hidden; /* Oculta conteúdo que sai dos limites */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra */
+    transition: transform 0.3s ease; /* Transição suave */
+}
+
+/* ========== EFEITO AO PASSAR MOUSE NA FIGURA ==========
+Aumenta ligeiramente a figura
+*/
+.galeria figure:hover {
+    transform: scale(1.05); /* Aumenta 5% */
+}
+
+/* ========== IMAGEM DA GALERIA ==========
+Exibe a imagem com altura fixa
+*/
+.galeria img {
+    width: 100%; /* Ocupa 100% da largura */
+    height: 220px; /* Altura fixa */
+    object-fit: cover; /* Preenche sem distorcer */
+    display: block; /* Remove espaço em branco abaixo */
+}
+
+/* ========== LEGENDA DA FIGURA ==========
+Texto descritivo abaixo da imagem
+*/
+figcaption {
+    padding: 10px; /* Espaço interno */
+    background-color: rgba(255,255,255,0.9); /* Fundo branco com pouca transparência */
+    text-align: center; /* Texto centralizado */
+    font-weight: 600; /* Texto griff */
+}
+/* ========== ESTILO DA SEÇÃO "FAÇA SEU PEDIDO" ==========
+Área para seleção e compra de itens
+*/
+#pedido {
+    background: linear-gradient(135deg, #ADD8E6, #87CEEB); /* Gradiente azul claro */
+    border-radius: 15px; /* Cantos arredondados */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1); /* Sombra */
+}
+
+/* ========== CAMPO DE BUSCA ==========
+Input para filtrar itens do cardápio
+*/
+#busca {
+    width: 100%; /* Ocupa toda largura */
+    max-width: 600px; /* Largura máxima */
+    padding: 15px; /* Espaço interno */
+    margin: 20px auto; /* Centralizado com espaço */
+    border: 2px solid #00008B; /* Borda azul escuro */
+    border-radius: 25px; /* Bem arredondado */
+    font-size: 16px; /* Tamanho da fonte */
+    display: block; /* Bloco (ocupa linha inteira) */
+    outline: none; /* Remove outline ao focar */
+    transition: border-color 0.3s ease; /* Transição suave da cor da borda */
+}
+
+/* ========== EFEITO AO FOCAR NO CAMPO DE BUSCA ==========
+Muda cor da borda ao clicar no campo
+*/
+#busca:focus {
+    border-color: #0000CD; /* Borda azul mais claro */
+}
+
+/* ========== CONTAINER DOS BOTÕES DE CATEGORIA ==========
+Agrupa botões de filtro de categorias
+*/
+#categorias {
+    margin: 20px 0; /* Espaço acima e abaixo */
+    display: flex; /* Layout horizontal */
+    justify-content: center; /* Centraliza botões */
+    flex-wrap: wrap; /* Quebra linha se necessário */
+}
+
+/* ========== BOTÕES DE CATEGORIA ==========
+Botões para filtrar por tipo (Tradicionais, Mistos, Doces, etc)
+*/
+.categoria-btn {
+    background: linear-gradient(135deg, #00008B, #0000CD); /* Gradiente azul */
+    color: white; /* Texto branco */
+    border: none; /* Remove borda padrão */
+    padding: 12px 20px; /* Espaço interno */
+    margin: 5px; /* Espaço entre botões */
+    border-radius: 25px; /* Bem arredondado */
+    cursor: pointer; /* Cursor de clique */
+    font-size: 14px; /* Tamanho pequeno */
+    font-weight: 600; /* Texto griff */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transições suaves */
+}
+
+/* ========== EFEITO AO PASSAR MOUSE E ATIVO ==========
+Eleva o botão e adiciona sombra
+*/
+.categoria-btn:hover, .categoria-btn.active {
+    transform: translateY(-2px); /* Sobe 2px */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Sombra aumentada */
+}
+
+/* ========== CONTAINERS DAS SEÇÕES DE PEDIDO, CARRINHO E PAGAMENTO ==========
+Agrupa itens, carrinho e opções de pagamento
+*/
+#menu, #carrinho, #pagamento {
+    margin: 30px 0; /* Espaço acima e abaixo */
+    text-align: left; /* Alinha à esquerda */
+    max-width: 800px; /* Largura máxima */
+    margin-left: auto; /* Centraliza */
+    margin-right: auto; /* Centraliza */
+}
+
+/* ========== CARRINHO PERSONALIZADO ==========
+Estilo melhorado do carrinho
+*/
+#carrinho {
+    background: linear-gradient(135deg, #FFE5B4, #FFDAB9); /* Gradiente pêssego */
+    border-radius: 15px; /* Cantos arredondados */
+    padding: 25px; /* Espaço interno */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Sombra elegante */
+    border: 2px solid #FF8C00; /* Borda laranja */
+    position: relative; /* Para posicionar badge */
+}
+
+#carrinho h3 {
+    color: #00008B; /* Azul escuro */
+    font-size: 1.5em; /* Maior */
+    margin-top: 0; /* Remove margem superior */
+}
+
+/* ========== GRID DE ITENS DO MENU ==========
+Exibe itens disponíveis em grid responsivo
+*/
+#itens {
+    display: grid; /* Layout em grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colunas responsivas */
+    gap: 15px; /* Espaço entre itens */
+}
+
+/* ========== ITEM INDIVIDUAL DO MENU ==========
+Cada pastel/bebida no menu
+*/
+#itens div {
+    display: flex; /* Layout flexível */
+    justify-content: space-between; /* Distribui espaço entre nome e botão */
+    align-items: center; /* Alinha verticalmente */
+    padding: 15px; /* Espaço interno */
+    background: linear-gradient(135deg, #F0F8FF, #E6F3FF); /* Gradiente azul claro */
+    border-radius: 10px; /* Cantos arredondados */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra leve */
+    transition: transform 0.3s ease; /* Transição suave */
+}
+
+/* ========== EFEITO AO PASSAR MOUSE SOBRE ITEM ==========
+Eleva o item levemente
+*/
+#itens div:hover {
+    transform: translateY(-2px); /* Sobe 2px */
+}
+
+/* ========== LISTA DO CARRINHO ==========
+Lista de itens adicionados ao carrinho
+*/
+#lista-carrinho {
+    list-style: none; /* Remove bullets */
+    padding: 0; /* Remove padding padrão */
+}
+
+/* ========== ITEM INDIVIDUAL DO CARRINHO ==========
+Cada item do carrinho com controles de quantidade
+*/
+#lista-carrinho li {
+    display: flex; /* Layout flexível */
+    justify-content: space-between; /* Distribui espaço */
+    align-items: center; /* Alinha verticalmente */
+    margin: 12px 0; /* Espaço entre itens */
+    padding: 15px; /* Espaço interno */
+    background: linear-gradient(135deg, #FFFFFF, #FFF8DC); /* Gradiente branco/bege claro */
+    border-radius: 12px; /* Cantos arredondados */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra */
+    border-left: 4px solid #FF8C00; /* Borda laranja à esquerda */
+    transition: all 0.3s ease; /* Transição suave */
+    animation: slideInCart 0.4s ease-out; /* Animação de entrada */
+}
+
+/* Animação de entrada do item no carrinho */
+@keyframes slideInCart {
+    from {
+        opacity: 0; /* Transparente */
+        transform: translateX(-30px); /* Vem da esquerda */
+    }
+    to {
+        opacity: 1; /* Opaco */
+        transform: translateX(0); /* Posição final */
+    }
+}
+
+/* Efeito ao passar mouse no item do carrinho */
+#lista-carrinho li:hover {
+    background: linear-gradient(135deg, #FFF8DC, #FFFACD); /* Gradiente mais claro */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); /* Sombra aumentada */
+    transform: translateX(5px); /* Desliza para a direita */
+}
+
+/* ========== CONTROLES DE QUANTIDADE ==========
+Botões -/+ para alterar quantidade
+*/
+.quantidade-controls {
+    display: flex; /* Layout horizontal */
+    align-items: center; /* Alinha verticalmente */
+    gap: 8px; /* Espaço entre elementos */
+}
+
+.quantidade-controls span {
+    font-weight: bold; /* Negrito */
+    color: #00008B; /* Azul escuro */
+    min-width: 35px; /* Largura mínima */
+    text-align: center; /* Centralizado */
+}
+
+/* ========== BOTÕES DE QUANTIDADE ==========
+Botões - e + para aumentar/diminuir quantidade
+*/
+.quantidade-controls button {
+    width: 32px; /* Largura fixa */
+    height: 32px; /* Altura fixa */
+    border-radius: 50%; /* Completamente arredondado (círculo) */
+    font-size: 18px; /* Tamanho da fonte */
+    font-weight: bold; /* Texto griff */
+    display: flex; /* Layout flexível para centralizar conteúdo */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    background: linear-gradient(135deg, #00008B, #0000CD); /* Gradiente azul */
+    color: white; /* Texto branco */
+    border: none; /* Sem borda */
+    cursor: pointer; /* Cursor */
+    transition: all 0.2s ease; /* Transição suave */
+}
+
+.quantidade-controls button:hover {
+    background: linear-gradient(135deg, #0000CD, #00008B); /* Gradiente reverso */
+    transform: scale(1.15); /* Aumenta 15% */
+    box-shadow: 0 4px 10px rgba(0, 0, 139, 0.4); /* Sombra azul */
+}
+
+.quantidade-controls button:active {
+    transform: scale(0.95); /* Diminui ao clicar */
+}
+
+/* ========== ESTILO DOS BOTÕES GERAIS ==========
+Botão padrão (Adicionar, Remover, Confirmar, etc)
+*/
+button {
+    background: linear-gradient(135deg, #00008B, #0000CD); /* Gradiente azul */
+    color: white; /* Texto branco */
+    border: none; /* Remove borda padrão */
+    padding: 10px 15px; /* Espaço interno */
+    border-radius: 25px; /* Bem arredondado */
+    cursor: pointer; /* Cursor de clique */
+    font-weight: 600; /* Texto griff */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transições suaves */
+}
+
+/* ========== EFEITO AO PASSAR MOUSE NO BOTÃO ==========
+Eleva o botão e adiciona sombra
+*/
+button:hover {
+    transform: translateY(-2px); /* Sobe 2px */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Sombra aumentada */
+}
+
+/* ========== BOTÃO CONFIRMAR ==========
+Botão grande para confirmar pedido
+*/
+#confirmar {
+    margin-top: 30px; /* Espaço acima */
+    font-size: 1.2em; /* Fonte maior */
+    padding: 15px 30px; /* Mais espaço interno */
+    display: block; /* Ocupa linha inteira */
+    margin-left: auto; /* Centraliza */
+    margin-right: auto; /* Centraliza */
+    background: linear-gradient(135deg, #FF8C00, #FF6347); /* Gradiente laranja-vermelho */
+    box-shadow: 0 6px 15px rgba(255, 140, 0, 0.3); /* Sombra colorida */
+}
+
+#confirmar:hover {
+    background: linear-gradient(135deg, #FF6347, #FF8C00); /* Invertido */
+    transform: translateY(-3px); /* Sobe mais */
+    box-shadow: 0 8px 20px rgba(255, 140, 0, 0.5); /* Sombra maior */
+}
+
+/* ========== TOTAL DO CARRINHO ==========
+Exibição do total com styling
+*/
+#carrinho p {
+    font-size: 1.3em; /* Fonte maior */
+    font-weight: bold; /* Negrito */
+    color: #00008B; /* Azul escuro */
+    text-align: right; /* Alinhado à direita */
+    margin: 20px 0 0 0; /* Espaço acima */
+}
+
+#total {
+    color: #FF0000; /* Vermelho bem visível */
+    font-size: 1.2em; /* Maior ainda */
+    display: inline-block; /* Para aplicar transform */
+    transition: all 0.2s ease; /* Transição suave */
+}
+
+/* Classe para animar carrinho quando adiciona item */
+#carrinho.shake {
+    animation: shakeCart 0.4s ease-in-out; /* Animação de shake */
+}
+
+@keyframes shakeCart {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+/* Animação do total quando muda */
+@keyframes scaleTotal {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Classe para botões de remover melhorados */
+button[onclick*="remover"] {
+    background: linear-gradient(135deg, #FF4444, #CC0000) !important;
+}
+
+/* ========== SEÇÃO DE OBSERVAÇÕES ==========
+Área para o cliente adicionar observações especiais do pedido
+*/
+#observacoes {
+    margin: 30px 0; /* Espaço acima e abaixo */
+    text-align: left; /* Alinha à esquerda */
+    max-width: 800px; /* Largura máxima */
+    margin-left: auto; /* Centraliza */
+    margin-right: auto; /* Centraliza */
+}
+
+/* ========== TEXTAREA (CAMPO DE TEXTO MULTI-LINHA) ==========
+Onde o cliente escreve observações como "tirar cebola"
+*/
+#observacoes textarea {
+    width: 100%; /* Ocupa 100% da largura */
+    padding: 15px; /* Espaço interno */
+    border: 2px solid #00008B; /* Borda azul escuro */
+    border-radius: 10px; /* Cantos arredondados */
+    font-size: 16px; /* Tamanho da fonte */
+    font-family: 'Poppins', sans-serif; /* Mesma fonte do site */
+    outline: none; /* Remove outline ao focar */
+    resize: vertical; /* Permite redimensionar apenas na altura */
+    transition: border-color 0.3s ease; /* Transição suave da cor */
+}
+
+/* ========== EFEITO AO FOCAR NA TEXTAREA ==========
+Muda cor da borda quando clicado
+*/
+#observacoes textarea:focus {
+    border-color: #0000CD; /* Borda azul mais claro */
+}
+
+/* ========== ESTILO DA SEÇÃO "CONTATO" ==========
+Informações de contato e redes sociais
+*/
+#contato {
+    background: linear-gradient(135deg, #ADD8E6, #87CEEB); /* Gradiente azul claro */
+    border-radius: 15px; /* Cantos arredondados */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1); /* Sombra */
+    text-align: center; /* Texto centralizado */
+}
+
+/* ========== PARÁGRAFOS NA SEÇÃO CONTATO ==========
+Linhas com WhatsApp, Facebook, Instagram
+*/
+#contato p {
+    font-size: 1.2em; /* Fonte aumentada */
+    margin: 10px 0; /* Espaço entre parágrafos */
+}
+
+/* ========== LINKS NA SEÇÃO CONTATO ==========
+Estilo dos links para WhatsApp, Facebook, Instagram
+*/
+#contato a {
+    color: #00008B; /* Azul escuro */
+    text-decoration: none; /* Remove sublinhado */
+    font-weight: 600; /* Texto em negrito */
+    padding: 8px 12px; /* Espaço interno */
+    border-radius: 8px; /* Cantos arredondados */
+    transition: all 0.3s ease; /* Transição suave */
+    cursor: pointer; /* Cursor de clique */
+    display: inline-block; /* Para padding funcionar */
+}
+
+/* Efeito ao passar mouse nos links de contato */
+#contato a:hover {
+    background-color: rgba(0, 0, 139, 0.1); /* Fundo azul semitransparente */
+    color: #0000CD; /* Azul mais claro */
+    transform: translateY(-2px); /* Sobe 2px */
+    box-shadow: 0 4px 8px rgba(0, 0, 139, 0.2); /* Sombra discreta */
+}
+
+/* Efeito ao clicar nos links de contato */
+#contato a:active {
+    transform: translateY(0); /* Volta à posição normal */
+    box-shadow: 0 2px 4px rgba(0, 0, 139, 0.1); /* Sombra reduzida */
+}
+
+/* ========== ESTILO DO FOOTER (RODAPÉ) ==========
+Parte inferior do site com informações de copyright
+*/
+footer {
+    background: linear-gradient(135deg, #00008B, #0000CD); /* Gradiente azul escuro */
+    color: white; /* Texto branco */
+    text-align: center; /* Texto centralizado */
+    padding: 30px 20px; /* Espaço interno */
+    margin-top: 40px; /* Espaço acima */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra */
+}
+
+/* ========== PARÁGRAFOS NO FOOTER ==========
+Texto do rodapé
+*/
+footer p {
+    margin: 5px 0; /* Espaço pequeno entre parágrafos */
+}
+
+/* ========== MODAL COM OVERLAY - SELEÇÃO DE SABOR ==========
+Modal bloqueante que aparece para escolher sabor de bebidas
+*/
+
+/* Overlay semitransparente que bloqueia interação com a página atrás */
+.modal-overlay {
+    position: fixed; /* Fica fixo na tela */
+    top: 0; /* Alinha ao topo */
+    left: 0; /* Alinha à esquerda */
+    width: 100%; /* Ocupa largura total */
+    height: 100%; /* Ocupa altura total */
+    background-color: rgba(0, 0, 0, 0.85); /* Fundo preto mais escuro */
+    z-index: 999; /* Aparece abaixo do modal */
+    display: none; /* Inicialmente oculto */
+}
+
+/* Modal centralizado com conteúdo */
+#seletor-sabor {
+    position: fixed; /* Fica fixo na tela */
+    top: 50%; /* Centraliza verticalmente */
+    left: 50%; /* Centraliza horizontalmente */
+    transform: translate(-50%, -50%); /* Move para o centro */
+    background: linear-gradient(135deg, #FFFFFF, #F0F8FF); /* Gradiente azul claro e branco */
+    border-radius: 20px; /* Cantos muito arredondados */
+    padding: 40px; /* Espaço interno generoso */
+    z-index: 1000; /* Aparece acima do overlay */
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5); /* Sombra mais pronunciada */
+    max-width: 500px; /* Largura máxima */
+    width: 90%; /* 90% da tela em dispositivos pequenos */
+    animation: slideIn 0.3s ease-out; /* Animação de entrada */
+    display: none; /* Inicialmente oculto */
+    border: 3px solid #0000CD; /* Borda azul escuro */
+}
+
+/* Animação de entrada suave do modal */
+@keyframes slideIn {
+    from {
+        transform: translate(-50%, -60%); /* Começa mais acima */
+        opacity: 0; /* Começa transparente */
+    }
+    to {
+        transform: translate(-50%, -50%); /* Vai para o centro */
+        opacity: 1; /* Fica opaco */
+    }
+}
+
+/* Conteúdo interno do modal */
+.modal-sabor-content {
+    position: relative; /* Necessário para posicionar o botão X */
+    padding-top: 35px; /* Espaço superior para o X não sobrepor */
+}
+
+/* Título do modal */
+#seletor-sabor-titulo {
+    color: #00008B; /* Azul escuro */
+    font-size: 1.8em; /* Tamanho maior do título */
+    margin-bottom: 25px; /* Espaço abaixo */
+    text-align: center; /* Centralizado */
+    margin-top: 0; /* Remove margem padrão superior */
+    font-weight: 700; /* Mais negrito */
+    text-shadow: 1px 1px 2px rgba(0, 0, 139, 0.2); /* Sombra sutil */
+}
+
+/* Container com os botões de sabor em grid */
+#seletor-sabor-lista {
+    display: grid; /* Layout em grid */
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Colunas responsivas */
+    gap: 10px; /* Espaço entre botões */
+    margin-bottom: 20px; /* Espaço abaixo */
+}
+
+/* Botão individual de sabor */
+.sabor-btn {
+    padding: 12px 15px; /* Espaço interno */
+    background: linear-gradient(135deg, #0000CD, #00008B); /* Gradiente azul vibrante */
+    border: 2px solid #00008B; /* Borda azul escuro */
+    color: white; /* Texto branco */
+    border-radius: 10px; /* Cantos arredondados */
+    cursor: pointer; /* Cursor de clique */
+    font-weight: 600; /* Texto em negrito */
+    transition: all 0.2s ease; /* Transição suave */
+    font-size: 0.95em; /* Tamanho ligeiramente reduzido */
+}
+
+/* Efeito ao passar mouse no botão de sabor */
+.sabor-btn:hover {
+    background: linear-gradient(135deg, #00008B, #000060); /* Gradiente mais escuro */
+    color: #FFD700; /* Texto amarelo ouro */
+    transform: translateY(-3px); /* Sobe 3px */
+    box-shadow: 0 6px 20px rgba(0, 0, 139, 0.6); /* Sombra azul mais intensa */
+}
+
+/* Efeito ao clicar no botão de sabor */
+.sabor-btn:active {
+    transform: translateY(0); /* Volta à posição normal */
+    box-shadow: 0 2px 4px rgba(0, 0, 139, 0.2); /* Sombra reduzida */
+}
+
+/* Botão X para fechar o modal */
+.modal-sabor-close {
+    position: absolute; /* Posicionado fixo */
+    top: -5px; /* Sobe para o topo */
+    right: 20px; /* 20px da direita */
+    background: none; /* Sem fundo */
+    border: none; /* Sem borda */
+    font-size: 40px; /* Tamanho grande */
+    color: #FF0000; /* Vermelho */
+    cursor: pointer; /* Cursor de clique */
+    padding: 0; /* Sem padding */
+    transition: all 0.2s ease; /* Transição suave */
+    font-weight: bold; /* Mais griff */
+}
+
+/* Efeito ao passar mouse no botão X */
+.modal-sabor-close:hover {
+    color: #FF4500; /* Vermelho-laranja mais claro */
+    transform: scale(1.3); /* Aumenta 30% */
+}
+
+/* ========== RESPONSIVIDADE - TABLETS E TELAS MÉDIAS (até 1024px) ==========
+Ajustes para telas de tablet e desktops menores
+*/
+@media (max-width: 1024px) {
+    header h1 {
+        font-size: 3em; /* Reduz tamanho do título */
+    }
+    section {
+        padding: 50px 20px; /* Reduz padding das seções */
+    }
+    .galeria {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colunas menores */
+    }
+    #itens {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Colunas menores */
+    }
+}
+
+/* ========== RESPONSIVIDADE - TELEFONES E TELAS PEQUENAS (até 768px) ==========
+Ajustes para smartphones e telas pequenas
+*/
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5em; /* Título menor */
+    }
+    nav ul {
+        flex-direction: column; /* Menu em coluna */
+        align-items: center; /* Centralizado */
+    }
+    nav ul li {
+        margin: 5px 0; /* Espaço menor */
+    }
+    section {
+        padding: 40px 15px; /* Padding reduzido */
+    }
+    .galeria, #itens {
+        grid-template-columns: 1fr; /* Uma coluna apenas */
+    }
+    #categorias {
+        flex-direction: column; /* Botões em coluna */
+        align-items: center; /* Centralizado */
+    }
+    #menu, #carrinho, #pagamento, #observacoes {
+        margin: 20px 0; /* Margem reduzida */
+    }
+    #lista-carrinho li {
+        flex-direction: column; /* Items em coluna */
+        align-items: flex-start; /* Alinha à esquerda */
+        gap: 10px; /* Espaço entre elementos */
+    }
+    .quantidade-controls {
+        order: 2; /* Move controles para baixo */
+    }
+    #contato p {
+        font-size: 1em; /* Fonte menor */
+    }
+}
+
+/* ========== RESPONSIVIDADE - CELULARES MUITO PEQUENOS (até 480px) ==========
+Ajustes para telas muito pequenas (celulares básicos)
+*/
+@media (max-width: 480px) {
+    header {
+        padding: 20px 10px; /* Padding reduzido */
+    }
+    header h1 {
+        font-size: 2em; /* Título muito pequeno */
+    }
+    nav a {
+        padding: 8px 12px; /* Padding reduzido */
+        font-size: 0.9em; /* Fonte menor */
+    }
+    section {
+        padding: 30px 10px; /* Padding mínimo */
+    }
+    #sobre h2, #galeria h2, #pedido h2, #contato h2 {
+        font-size: 1.8em; /* Títulos menores */
+    }
+    #busca {
+        padding: 12px; /* Padding reduzido */
+        font-size: 14px; /* Fonte menor */
+    }
+    .categoria-btn {
+        padding: 10px 15px; /* Padding reduzido */
+        font-size: 12px; /* Fonte muito pequena */
+    }
+    #itens div {
+        padding: 12px; /* Padding reduzido */
+    }
+    #lista-carrinho li {
+        padding: 12px; /* Padding reduzido */
+    }
+    button {
+        padding: 8px 12px; /* Padding reduzido */
+        font-size: 14px; /* Fonte menor */
+    }
+    #confirmar {
+        padding: 12px 25px; /* Padding reduzido */
+        font-size: 1em; /* Fonte padrão */
+        display: block; /* Ocupa linha inteira */
+        margin: 30px auto 0 auto; /* Centraliza */
+    }
+    footer {
+        padding: 20px 10px; /* Padding reduzido */
+    }
+    footer p {
+        font-size: 0.9em; /* Fonte muito pequena */
+    }
+}
